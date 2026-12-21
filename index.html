@@ -40,7 +40,7 @@ header,article a { justify-content:space-between }
 svg { width:20px; height:20px; fill:currentColor }
 button,a,summary {
   font:600 14px system-ui,sans-serif; cursor:pointer; color:inherit; text-decoration:none;
-  gap:8px; justify-content:center; border-radius:7px; transition:background .18s,transform .18s;
+  gap:8px; justify-content:center; border-radius:7px; transition:transform .18s;
 }
 button { background:none; border:0; width:44px; height:44px; margin-right:-8px }
 .sun,[data-theme=dark] .moon { display:none }
@@ -77,6 +77,18 @@ summary:focus-visible { outline-color:var(--ink) }
   ul { gap:12px }
   li { gap:4px; font-size:13px }
   li svg { width:20px }
+}
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: splash 780ms cubic-bezier(.35,.05,.3,1) both;
+}
+@keyframes splash {
+  from { clip-path: var(--start) }
+  45% { clip-path: var(--flow) }
+  to { clip-path: var(--end) }
 }
 @media(prefers-reduced-motion:reduce) { * { transition:none!important } }
 </style>
@@ -155,11 +167,38 @@ summary:focus-visible { outline-color:var(--ink) }
   });
   const toggle = document.querySelector('button');
   toggle.setAttribute('aria-pressed', theme === 'dark');
-  toggle.onclick = () => {
+  function changeTheme() {
     theme = theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = theme;
     toggle.setAttribute('aria-pressed', theme === 'dark');
     try { localStorage.setItem('theme', theme) } catch {}
+  }
+  toggle.onclick = () => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      changeTheme();
+      return;
+    }
+    const { left, top, width, height } = toggle.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    // Interpolate corresponding points so the lobes bend as the splash grows.
+    function splash(radius, phase) {
+      const points = Array.from({ length: 180 }, (_, i) => {
+        const angle = i * Math.PI / 90;
+        const r = radius * (1 + .17 * Math.sin(5 * angle + phase)
+          + .10 * Math.cos(8 * angle - phase) + .055 * Math.sin(13 * angle + phase));
+        return (x + r * Math.cos(angle)) + 'px ' + (y + r * Math.sin(angle)) + 'px';
+      });
+      return 'polygon(' + points.join(',') + ')';
+    }
+    const style = document.documentElement.style;
+    style.setProperty('--start', splash(0, 0));
+    style.setProperty('--flow', splash(reach * .44, 0));
+    // Even the shortest lobes must extend beyond the farthest corner.
+    style.setProperty('--end', splash(reach * 1.5, 1.6));
+    document.startViewTransition(changeTheme);
   };
 </script>
 </body>
