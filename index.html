@@ -20,6 +20,8 @@
   --page:#181918; --paper:#232523; --ink:#f4f4ee; --secondary:#c1c4bd;
   --line:#40433f; --hover:#30332f; --dot:#ffffff0c;
 }
+html { overflow-anchor: none }
+@media (min-width: 640px) { html { scrollbar-gutter: stable both-edges } }
 body {
   margin:0; min-height:100vh; min-height:100svh; display:flex; padding:24px 14px;
   font:16px/1.6 system-ui,sans-serif; color:var(--ink);
@@ -59,6 +61,7 @@ summary::-webkit-details-marker { display:none }
 summary svg { transition:transform .2s }
 [open] summary svg { transform:rotate(180deg) }
 [open] .show,details:not([open]) .hide { display:none }
+.project-list { overflow: hidden }
 article { margin-top:24px; border-top:1px solid var(--line); padding-top:20px }
 article a { font-size:19px; letter-spacing:-.025em; min-height:36px }
 article p { font-size:15px; margin:6px 0 10px }
@@ -141,29 +144,52 @@ summary:focus-visible { outline-color:var(--ink) }
       <summary><span class="show">View projects</span><span class="hide">Hide projects</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       </summary>
-      <article>
-        <a href="https://github.com/boorayash/Control">Control <span aria-hidden="true">↗</span></a>
-        <p>A peer-to-peer remote desktop app for sharing a screen in real time and controlling a remote keyboard and mouse.</p>
-        <small>Electron · React · WebRTC · Socket.IO</small>
-      </article>
-      <article>
-        <a href="https://github.com/boorayash/CollabBoard">CollabBoard <span aria-hidden="true">↗</span></a>
-        <p>A shared workspace where teams manage tasks, exchange messages and track activity in real time.</p>
-        <small>React · Node.js · PostgreSQL · Socket.IO</small>
-      </article>
-      <article>
-        <a href="https://github.com/boorayash/ReclaimAI">ReclaimAI <span aria-hidden="true">↗</span></a>
-        <p>A revenue recovery platform that uses AI to decide how to follow up on outstanding payments and automate outreach.</p>
-        <small>NestJS · PostgreSQL · Prisma · LLM integration</small>
-      </article>
+      <div class="project-list">
+        <article>
+          <a href="https://github.com/boorayash/Control">Control <span aria-hidden="true">↗</span></a>
+          <p>A peer-to-peer remote desktop app for sharing a screen in real time and controlling a remote keyboard and mouse.</p>
+          <small>Electron · React · WebRTC · Socket.IO</small>
+        </article>
+        <article>
+          <a href="https://github.com/boorayash/CollabBoard">CollabBoard <span aria-hidden="true">↗</span></a>
+          <p>A shared workspace where teams manage tasks, exchange messages and track activity in real time.</p>
+          <small>React · Node.js · PostgreSQL · Socket.IO</small>
+        </article>
+        <article>
+          <a href="https://github.com/boorayash/ReclaimAI">ReclaimAI <span aria-hidden="true">↗</span></a>
+          <p>A revenue recovery platform that uses AI to decide how to follow up on outstanding payments and automate outreach.</p>
+          <small>NestJS · PostgreSQL · Prisma · LLM integration</small>
+        </article>
+      </div>
     </details>
   </div>
 </main>
 <script>
   const projects = document.querySelector("details");
-  projects.addEventListener("toggle", () => {
-    if (projects.open) projects.scrollIntoView({ block: "nearest",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  const list = projects.querySelector('.project-list');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let motion;
+  let expanding = false;
+
+  projects.querySelector('summary').addEventListener('click', event => {
+    if (reducedMotion.matches || !list.animate) return;
+    event.preventDefault();
+    expanding = motion ? !expanding : !projects.open;
+    const start = projects.open ? list.getBoundingClientRect().height : 0;
+    motion?.cancel();
+    // Keep the native disclosure open until the closing animation finishes.
+    projects.open = true;
+    const end = expanding ? list.scrollHeight : 0;
+    motion = list.animate([{ height: start + 'px' }, { height: end + 'px' }], {
+      duration: 420,
+      fill: 'forwards',
+      easing: 'cubic-bezier(.4, 0, .2, 1)'
+    });
+    motion.onfinish = () => {
+      projects.open = expanding;
+      motion.cancel();
+      motion = null;
+    };
   });
   const toggle = document.querySelector('button');
   toggle.setAttribute('aria-pressed', theme === 'dark');
@@ -174,7 +200,7 @@ summary:focus-visible { outline-color:var(--ink) }
     try { localStorage.setItem('theme', theme) } catch {}
   }
   toggle.onclick = () => {
-    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!document.startViewTransition || reducedMotion.matches) {
       changeTheme();
       return;
     }
