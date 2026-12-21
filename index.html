@@ -3,118 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alex Morgan | Frontend Developer</title>
+<title>Yash Boora · Full Stack Developer</title>
+<script>
+  let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  try { theme = localStorage.getItem('theme') || theme } catch {}
+  document.documentElement.dataset.theme = theme;
+</script>
 <style>
 * { box-sizing: border-box }
-body {
-  --page: #eeeaff;
-  --card: white;
-  --ink: #211d37;
-  --muted: #67617d;
-  --soft: #f5f3fc;
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: var(--page);
-  color: var(--ink);
-  font-family: system-ui, sans-serif;
+:root {
+  --page:#eeeee9; --paper:#fcfcf9; --ink:#20221f; --secondary:#575b55;
+  --line:#dedfd9; --hover:#efefeb; --dot:#25282112;
 }
-body.dark {
-  --page: #171425;
-  --card: #28243c;
-  --ink: #faf8ff;
-  --muted: #c7c1de;
-  --soft: #393450;
+[data-theme=dark] {
+  color-scheme:dark;
+  --page:#181918; --paper:#232523; --ink:#f4f4ee; --secondary:#c1c4bd;
+  --line:#40433f; --hover:#30332f; --dot:#ffffff0c;
+}
+body {
+  margin:0; min-height:100vh; min-height:100svh; display:flex; padding:24px 14px;
+  font:16px/1.6 system-ui,sans-serif; color:var(--ink);
+  background:radial-gradient(circle,var(--dot) .8px,transparent 1px) center/16px 16px var(--page);
 }
 main {
-  position: relative;
-  width: min(100%, 440px);
-  padding: 54px 16px 42px;
-  text-align: center;
-  background: var(--card);
-  border-radius: 32px;
-  box-shadow: 0 22px 60px #37247e1a;
+  width:min(100%,590px); margin:auto; padding:clamp(22px,6vw,46px);
+  background:var(--paper); border:1px solid var(--line); border-radius:16px;
+  box-shadow:0 18px 46px #1014100c,0 2px 5px #10141008;
 }
-button {
-  position: absolute;
-  right: 16px;
-  top: 16px;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 50%;
-  background: var(--soft);
-  color: inherit;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
+header,ul,li,nav,a,summary,button { display:flex; align-items:center }
+header,article a { justify-content:space-between }
+.mark {
+  font:italic 32px Georgia,serif; letter-spacing:-4px; padding-right:5px;
+  background:var(--ink); color:var(--paper); width:58px; line-height:58px;
+  text-align:center; border-radius:10px;
 }
-button:focus-visible { outline: 3px solid #906cff }
-button:hover { color: #936afa }
-.sun, .dark .moon { display: none }
-.dark .sun { display: block }
-.avatar { width: min(100%, 228px); display: block; margin: auto }
-h1 { font-size: clamp(1.8rem, 8vw, 2.35rem); letter-spacing: -.045em; margin: 20px 0 4px }
-p { margin: 0; font-size: 1.1rem; color: var(--muted) }
-ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 32px 0 0 }
-li { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--soft); border-radius: 12px; font-size: .875rem; font-weight: 600 }
-li svg { width: 20px; height: 20px }
-@media (max-width: 400px) {
-  li { padding: 9px 7px; font-size: .8rem; gap: 4px }
-  ul { gap: 5px }
-  main { padding-inline: 8px }
+svg { width:20px; height:20px; fill:currentColor }
+button,a,summary {
+  font:600 14px system-ui,sans-serif; cursor:pointer; color:inherit; text-decoration:none;
+  gap:8px; justify-content:center; border-radius:7px; transition:background .18s,transform .18s;
 }
+button { background:none; border:0; width:44px; height:44px; margin-right:-8px }
+.sun,[data-theme=dark] .moon { display:none }
+[data-theme=dark] .sun { display:block }
+h1 { font-size:clamp(36px,8vw,54px); line-height:1.1; letter-spacing:-.055em; margin:30px 0 5px; font-weight:650 }
+.role { font-size:19px; letter-spacing:-.025em; font-weight:500 }
+p { margin:20px 0; color:var(--secondary) }
+ul { padding:0; gap:clamp(12px,5vw,28px); margin:26px 0 32px; flex-wrap:wrap }
+li { gap:7px; font-size:14px; font-weight:550 }
+li svg { width:24px; height:24px }
+.actions { border-top:1px solid var(--line); padding-top:24px; position:relative }
+nav { position:absolute; right:0; top:24px; gap:10px }
+nav a,summary { border:1px solid var(--line); padding:0 15px; height:46px }
+summary { list-style:none; width:fit-content; background:var(--ink); color:var(--paper); border:0; gap:14px }
+summary::-webkit-details-marker { display:none }
+summary svg { transition:transform .2s }
+[open] summary svg { transform:rotate(180deg) }
+[open] .show,details:not([open]) .hide { display:none }
+article { margin-top:24px; border-top:1px solid var(--line); padding-top:20px }
+article a { font-size:19px; letter-spacing:-.025em; min-height:36px }
+article p { font-size:15px; margin:6px 0 10px }
+small { font-weight:500; line-height:1.7; display:block }
+:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+summary:focus-visible { outline-color:var(--ink) }
+@media (hover:hover) {
+  button:hover,nav a:hover { background:var(--hover) }
+  summary:hover { transform:translateY(-2px) }
+  article a:hover { text-decoration:underline; text-underline-offset:4px }
+}
+@media(max-width:550px) {
+  nav { position:static; margin-bottom:12px }
+  nav a { flex:1; padding:0 5px }
+  summary { width:100% }
+  ul { gap:12px }
+  li { gap:4px; font-size:13px }
+  li svg { width:20px }
+}
+@media(prefers-reduced-motion:reduce) { * { transition:none!important } }
 </style>
 </head>
 <body>
 <main>
-  <button aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
-      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-    </svg>
-  </button>
-  <svg class="avatar" viewBox="0 0 228 166" aria-hidden="true">
-    <defs><clipPath id="portrait"><circle cx="114" cy="83" r="82"/></clipPath></defs>
-    <g clip-path="url(#portrait)" stroke="#231d37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-      <circle cx="114" cy="83" r="83" fill="#c4adff" stroke="none"/>
-      <path fill="#8560ed" d="M47 176Q51 128 95 126H133Q177 128 181 176"/>
-      <path fill="#ffb687" d="M97 110V130Q114 153 131 130V110"/>
-      <path fill="#302640" d="M68 91Q42 60 68 45Q64 23 92 26Q101 4 126 20Q149 9 154 36Q184 41 161 91Z"/>
-      <path stroke="#231d37" stroke-width="10" fill="none" d="M60 86C52 0 176 0 168 86"/>
-      <path stroke="#a88cff" stroke-width="4" fill="none" d="M60 86C52 0 176 0 168 86"/>
-      <path fill="#ffc49c" d="M72 72Q92 70 98 48Q109 65 132 57Q138 70 156 71V91C156 141 72 141 72 91Z"/>
-      <g fill="#8257eb">
-        <rect x="53" y="72" width="20" height="36" rx="9"/>
-        <rect x="155" y="72" width="20" height="36" rx="9"/>
-      </g>
-      <path stroke="#decfff" d="M59 83v12m110-12v12"/>
-      <path fill="none" d="M88 76q5-4 11-2m30 0q6-2 11 2M108 108q6 5 13 0"/>
-      <path stroke-width="5" d="M95 86v5m38-5v5"/>
-      <path stroke="#ee9070" stroke-width="5" d="M84 98h6m48 0h6"/>
-      <path stroke="#ffeefe" d="M90 145l3 17m45-17-3 17"/>
-    </g>
-    <path fill="#9064ff" d="M23 22Q25 36 36 38Q25 40 23 54Q21 40 10 38Q21 36 23 22M204 99Q206 110 216 112Q206 114 204 125Q202 114 192 112Q202 110 204 99"/>
-    <circle cx="16" cy="112" r="4" fill="#ffa558"/>
-    <circle cx="201" cy="58" r="5" fill="#ffa558"/>
-  </svg>
-  <h1>Alex Morgan</h1>
-  <p>Frontend Developer</p>
+  <header>
+    <div class="mark" aria-hidden="true">YB</div>
+    <button aria-label="Dark mode">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g fill="none">
+          <path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </g>
+      </svg>
+    </button>
+  </header>
+  <h1>Yash Boora</h1>
+  <div class="role">Full Stack Developer</div>
+  <p>I'm a final-year Computer Science engineering student and full-stack developer passionate about building practical software, real-time applications and scalable backend systems.</p>
   <ul aria-label="Technical skills">
-    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ef5429" d="M1 1H19L17 18L10 20L3 18Z"/><path stroke="white" stroke-width="2" fill="none" d="M15 5H6L6.5 9H14L13.5 14L10 15L7 14L6.8 12"/></svg>HTML</li>
-    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#2378df" d="M1 1H19L17 18L10 20L3 18Z"/><path stroke="white" stroke-width="2" fill="none" d="M5 5H15L13.5 14L10 15L7 14L6.8 12M7 9H14"/></svg>CSS</li>
-    <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="2" fill="#ffda33"/><text x="4" y="17" font-size="12" font-weight="bold">JS</text></svg>JavaScript</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#467eb1" d="M12 0 23 6v12l-11 6-11-6V6Z"/>
+      <path fill="#154679" d="m1 18 11 6 11-6V6Z"/>
+      <path fill="none" stroke="white" stroke-width="3" d="M15 8a5.5 5.5 0 1 0 0 8"/>
+      <path stroke="white" d="M14 12h4m-2-2v4m3-2h4m-2-2v4"/>
+    </svg>C++</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true" color="#279fbe">
+      <circle cx="12" cy="12" r="2"/>
+      <g stroke="currentColor" fill="none" stroke-width="1.35">
+        <ellipse id="orbit" cx="12" cy="12" rx="11" ry="4.3"/>
+        <use href="#orbit" transform="rotate(60 12 12)"/><use href="#orbit" transform="rotate(120 12 12)"/>
+      </g>
+    </svg>React</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true" color="#519747">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 1 22 6.5v11L12 23 2 17.5v-11Z"/>
+      <text x="5" y="16" font-size="11" font-weight="700">JS</text>
+    </svg>Node.js</li>
   </ul>
+  <div class="actions">
+    <nav aria-label="Social profiles">
+      <a href="https://github.com/boorayash">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.39v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.32c0 .22.15.46.55.39A8 8 0 0 0 8 0"/></svg>GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/boorayash">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="2"/><path fill="var(--paper)" d="M3 7h3v10H3Zm5 0h3v1.4C13 5.5 17 6.5 17 11v6h-3v-5q0-4-3-1v6H8Z"/><circle fill="var(--paper)" cx="4.5" cy="4" r="1.7"/></svg>LinkedIn
+      </a>
+    </nav>
+    <details>
+      <summary><span class="show">View projects</span><span class="hide">Hide projects</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </summary>
+      <article>
+        <a href="https://github.com/boorayash/Control">Control <span aria-hidden="true">↗</span></a>
+        <p>A peer-to-peer remote desktop app for sharing a screen in real time and controlling a remote keyboard and mouse.</p>
+        <small>Electron · React · WebRTC · Socket.IO</small>
+      </article>
+      <article>
+        <a href="https://github.com/boorayash/CollabBoard">CollabBoard <span aria-hidden="true">↗</span></a>
+        <p>A shared workspace where teams manage tasks, exchange messages and track activity in real time.</p>
+        <small>React · Node.js · PostgreSQL · Socket.IO</small>
+      </article>
+      <article>
+        <a href="https://github.com/boorayash/ReclaimAI">ReclaimAI <span aria-hidden="true">↗</span></a>
+        <p>A revenue recovery platform that uses AI to decide how to follow up on outstanding payments and automate outreach.</p>
+        <small>NestJS · PostgreSQL · Prisma · LLM integration</small>
+      </article>
+    </details>
+  </div>
 </main>
 <script>
-const toggle = document.querySelector('button');
-toggle.addEventListener('click', () => {
-  const dark = document.body.classList.toggle('dark');
-  toggle.setAttribute('aria-pressed', String(dark));
-});
+  const projects = document.querySelector("details");
+  projects.addEventListener("toggle", () => {
+    if (projects.open) projects.scrollIntoView({ block: "nearest",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  });
+  const toggle = document.querySelector('button');
+  toggle.setAttribute('aria-pressed', theme === 'dark');
+  toggle.onclick = () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    toggle.setAttribute('aria-pressed', theme === 'dark');
+    try { localStorage.setItem('theme', theme) } catch {}
+  };
 </script>
 </body>
 </html>
