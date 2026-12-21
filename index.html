@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Morgan | Frontend Developer</title>
+<style>
+* { box-sizing: border-box }
+body {
+  --page: #eeeaff;
+  --card: white;
+  --ink: #211d37;
+  --muted: #67617d;
+  --soft: #f5f3fc;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+body.dark {
+  --page: #171425;
+  --card: #28243c;
+  --ink: #faf8ff;
+  --muted: #c7c1de;
+  --soft: #393450;
+}
+main {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 54px 16px 42px;
+  text-align: center;
+  background: var(--card);
+  border-radius: 32px;
+  box-shadow: 0 22px 60px #37247e1a;
+}
+button {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--soft);
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+button:focus-visible { outline: 3px solid #906cff }
+button:hover { color: #936afa }
+.sun, .dark .moon { display: none }
+.dark .sun { display: block }
+.avatar { width: min(100%, 228px); display: block; margin: auto }
+h1 { font-size: clamp(1.8rem, 8vw, 2.35rem); letter-spacing: -.045em; margin: 20px 0 4px }
+p { margin: 0; font-size: 1.1rem; color: var(--muted) }
+ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 32px 0 0 }
+li { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--soft); border-radius: 12px; font-size: .875rem; font-weight: 600 }
+li svg { width: 20px; height: 20px }
+@media (max-width: 400px) {
+  li { padding: 9px 7px; font-size: .8rem; gap: 4px }
+  ul { gap: 5px }
+  main { padding-inline: 8px }
+}
+</style>
+</head>
+<body>
+<main>
+  <button aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+  <svg class="avatar" viewBox="0 0 228 166" aria-hidden="true">
+    <defs><clipPath id="portrait"><circle cx="114" cy="83" r="82"/></clipPath></defs>
+    <g clip-path="url(#portrait)" stroke="#231d37" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <circle cx="114" cy="83" r="83" fill="#c4adff" stroke="none"/>
+      <path fill="#8560ed" d="M47 176Q51 128 95 126H133Q177 128 181 176"/>
+      <path fill="#ffb687" d="M97 110V130Q114 153 131 130V110"/>
+      <path fill="#302640" d="M68 91Q42 60 68 45Q64 23 92 26Q101 4 126 20Q149 9 154 36Q184 41 161 91Z"/>
+      <path stroke="#231d37" stroke-width="10" fill="none" d="M60 86C52 0 176 0 168 86"/>
+      <path stroke="#a88cff" stroke-width="4" fill="none" d="M60 86C52 0 176 0 168 86"/>
+      <path fill="#ffc49c" d="M72 72Q92 70 98 48Q109 65 132 57Q138 70 156 71V91C156 141 72 141 72 91Z"/>
+      <g fill="#8257eb">
+        <rect x="53" y="72" width="20" height="36" rx="9"/>
+        <rect x="155" y="72" width="20" height="36" rx="9"/>
+      </g>
+      <path stroke="#decfff" d="M59 83v12m110-12v12"/>
+      <path fill="none" d="M88 76q5-4 11-2m30 0q6-2 11 2M108 108q6 5 13 0"/>
+      <path stroke-width="5" d="M95 86v5m38-5v5"/>
+      <path stroke="#ee9070" stroke-width="5" d="M84 98h6m48 0h6"/>
+      <path stroke="#ffeefe" d="M90 145l3 17m45-17-3 17"/>
+    </g>
+    <path fill="#9064ff" d="M23 22Q25 36 36 38Q25 40 23 54Q21 40 10 38Q21 36 23 22M204 99Q206 110 216 112Q206 114 204 125Q202 114 192 112Q202 110 204 99"/>
+    <circle cx="16" cy="112" r="4" fill="#ffa558"/>
+    <circle cx="201" cy="58" r="5" fill="#ffa558"/>
+  </svg>
+  <h1>Alex Morgan</h1>
+  <p>Frontend Developer</p>
+  <ul aria-label="Technical skills">
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ef5429" d="M1 1H19L17 18L10 20L3 18Z"/><path stroke="white" stroke-width="2" fill="none" d="M15 5H6L6.5 9H14L13.5 14L10 15L7 14L6.8 12"/></svg>HTML</li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#2378df" d="M1 1H19L17 18L10 20L3 18Z"/><path stroke="white" stroke-width="2" fill="none" d="M5 5H15L13.5 14L10 15L7 14L6.8 12M7 9H14"/></svg>CSS</li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="2" fill="#ffda33"/><text x="4" y="17" font-size="12" font-weight="bold">JS</text></svg>JavaScript</li>
+  </ul>
+</main>
+<script>
+const toggle = document.querySelector('button');
+toggle.addEventListener('click', () => {
+  const dark = document.body.classList.toggle('dark');
+  toggle.setAttribute('aria-pressed', String(dark));
+});
+</script>
+</body>
+</html>
